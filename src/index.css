@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --background: 220 30% 5%;
+  --foreground: 0 0% 95%;
+  --primary: 0 80% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 200 90% 50%;
+  --accent: 50 100% 55%;
+  --muted: 220 10% 25%;
+  --muted-foreground: 220 10% 65%;
+  --card: 220 20% 10%;
+  --destructive: 0 100% 50%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.font-pixel { font-family: 'Press Start 2P', monospace !important; letter-spacing: 0.05em; }
+.font-sans  { font-family: 'Inter', system-ui, sans-serif; }
+
+@keyframes blink { 0%,50%,100%{opacity:1} 25%,75%{opacity:.3} }
+.blink { animation: blink 1.5s infinite; }
+
+@keyframes slideInLeft { from { transform: translateX(-120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideInRight { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes vsAppear { from { transform: scale(0) rotate(-10deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+@keyframes fightBounce {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.4) rotate(-5deg); }
+  40% { transform: scale(0.9); }
+  60% { transform: scale(1.2); }
+  80% { transform: scale(0.95); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px hsl(var(--primary)); }
+  50% { box-shadow: 0 0 24px hsl(var(--primary)), 0 0 48px hsl(var(--primary) / 0.5); }
+}
+@keyframes energyBall {
+  0% { left: 30%; opacity: 1; transform: scale(1); }
+  100% { left: 110%; opacity: 0; transform: scale(0.3); }
+}
+@keyframes cyanFlash {
+  0% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+@keyframes hitPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.slide-in-left  { animation: slideInLeft 0.4s ease-out forwards; }
+.slide-in-right { animation: slideInRight 0.4s ease-out forwards; }
+.vs-appear      { animation: vsAppear 0.3s ease-out forwards; }
+.fight-bounce   { animation: fightBounce 0.6s ease-out forwards; }
+.pulse-glow     { animation: pulse-glow 1.5s ease-in-out infinite; }
+.energy-ball    { animation: energyBall 1s ease-out forwards; }
+.cyan-flash     { animation: cyanFlash 0.5s ease-out forwards; }
+
+/* CRT scan lines overlay */
+.crt-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 100;
+  background: repeating-linear-gradient(
+    0deg, rgba(0,0,0,.15) 0, rgba(0,0,0,.15) 1px,
+    transparent 1px, transparent 3px);
+  mix-blend-mode: multiply;
+}
+.crt-vignette {
+  position: fixed; inset: 0; pointer-events: none; z-index: 99;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.6) 100%);
+}
+
+/* glow utilities */
+.glow-red    { filter: drop-shadow(0 0 8px hsl(var(--primary))); }
+.glow-cyan   { filter: drop-shadow(0 0 8px hsl(var(--secondary))); }
+.glow-yellow { filter: drop-shadow(0 0 8px hsl(var(--accent))); }
+
+/* stat bar */
+.stat-bar {
+  height: 8px;
+  background: hsl(var(--muted));
+  border-radius: 0;
+  overflow: visible;
+  position: relative;
+}
+.stat-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
+  transition: width 0.5s ease;
+}
